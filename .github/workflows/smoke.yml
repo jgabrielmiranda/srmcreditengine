@@ -1,0 +1,12 @@
+name: smoke
+
+on:
+  pull_request:
+  push:
+    branches: [ci/smoke-test]
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "actions ok"
