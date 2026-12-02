@@ -42,9 +42,9 @@ data class SimulationResponse(
                 discount = quote.discount,
                 paymentCurrency = priced.paymentCurrency,
                 paymentAmount = priced.paymentAmount,
-                fxRate = priced.fxRate?.rate,
-                fxRateEffectiveAt = priced.fxRate?.effectiveAt,
-                fxRateStale = result.fxRateStale,
+                fxRate = priced.exchangeRate?.rate,
+                fxRateEffectiveAt = priced.exchangeRate?.effectiveAt,
+                fxRateStale = result.exchangeRateStale,
             )
         }
     }
