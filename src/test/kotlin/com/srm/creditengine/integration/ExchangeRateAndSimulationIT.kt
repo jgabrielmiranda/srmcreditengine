@@ -71,7 +71,7 @@ class ExchangeRateAndSimulationIT : IntegrationTest() {
                 content = """{"type":"DUPLICATA_MERCANTIL","faceValue":"100000.00","dueDate":"$due","paymentCurrency":"BRL"}"""
             }.andExpect {
                 status { isOk() }
-                jsonPath("$.monthlyRate") { value("0.0250") }
+                jsonPath("$.monthlyRate") { value("0.025000") }
                 jsonPath("$.presentValue") { isString() }
                 jsonPath("$.fxRate") { doesNotExist() }
             }

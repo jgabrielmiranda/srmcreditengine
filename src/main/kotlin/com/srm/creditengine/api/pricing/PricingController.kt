@@ -2,6 +2,7 @@ package com.srm.creditengine.api.pricing
 
 import com.srm.creditengine.application.pricing.PricingSimulationService
 import com.srm.creditengine.domain.fx.Currency
+import com.srm.creditengine.domain.money.MoneyPolicy
 import com.srm.creditengine.domain.pricing.PricingStrategyResolver
 import com.srm.creditengine.domain.receivable.ReceivableType
 import com.srm.creditengine.infrastructure.config.PricingProperties
@@ -96,7 +97,13 @@ class PricingController(
         val base = pricingProperties.baseMonthlyRate
         return ReceivableType.entries.map { type ->
             val strategy = resolver.resolve(type)
-            ReceivableTypeResponse(type, type.description, base, strategy.monthlySpread, strategy.monthlyRate(base))
+            ReceivableTypeResponse(
+                type,
+                type.description,
+                MoneyPolicy.rate(base),
+                MoneyPolicy.rate(strategy.monthlySpread),
+                MoneyPolicy.rate(strategy.monthlyRate(base)),
+            )
         }
     }
 }
