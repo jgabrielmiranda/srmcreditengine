@@ -5,7 +5,7 @@ import com.srm.creditengine.application.settlement.StatementFilter
 import com.srm.creditengine.application.settlement.StatementLine
 import com.srm.creditengine.application.settlement.StatementPage
 import com.srm.creditengine.application.settlement.StatementTotal
-import com.srm.creditengine.domain.fx.Currency
+import com.srm.creditengine.domain.exchange.Currency
 import com.srm.creditengine.domain.receivable.ReceivableType
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate

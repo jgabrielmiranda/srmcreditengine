@@ -1,7 +1,7 @@
-package com.srm.creditengine.application.fx
+package com.srm.creditengine.application.exchange
 
 import com.srm.creditengine.application.shared.BusinessCalendar
-import com.srm.creditengine.domain.fx.Currency
+import com.srm.creditengine.domain.exchange.Currency
 import com.srm.creditengine.domain.shared.ExchangeRateUnavailableException
 import com.srm.creditengine.infrastructure.persistence.RateSource
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry
@@ -19,14 +19,14 @@ import java.time.ZoneId
 import java.time.ZoneOffset
 import java.util.UUID
 
-class SettlementFxRateResolverTest {
+class SettlementExchangeRateResolverTest {
     private val now = Instant.parse("2026-12-02T15:00:00Z")
     private val calendar = BusinessCalendar(Clock.fixed(now, ZoneOffset.UTC), ZoneId.of("America/Sao_Paulo"))
     private val exchangeRates = mockk<ExchangeRateService>()
     private val properties =
-        FxProperties(
+        ExchangeRateProperties(
             maxStaleRateAge = Duration.ofHours(24),
-            external = FxProperties.External(true, FxProperties.Mock(BigDecimal("5.4321"), Duration.ZERO, 0.0)),
+            external = ExchangeRateProperties.External(true, ExchangeRateProperties.Mock(BigDecimal("5.4321"), Duration.ZERO, 0.0)),
         )
     private val meters = SimpleMeterRegistry()
 
@@ -43,8 +43,8 @@ class SettlementFxRateResolverTest {
         now.minus(age),
     )
 
-    private fun resolver(external: ExternalFxRateProvider?) =
-        SettlementFxRateResolver(
+    private fun resolver(external: ExternalExchangeRateProvider?) =
+        SettlementExchangeRateResolver(
             exchangeRates,
             external,
             properties,
@@ -55,7 +55,7 @@ class SettlementFxRateResolverTest {
     @Test
     fun `usa a cotacao vigente cadastrada quando esta fresca, sem chamar o provedor`() {
         val fresh = rate(Duration.ofHours(1))
-        val external = mockk<ExternalFxRateProvider>()
+        val external = mockk<ExternalExchangeRateProvider>()
         every { exchangeRates.findCurrent(Currency.USD, Currency.BRL) } returns fresh
 
         assertEquals(fresh, resolver(external).resolveUsdBrl())
@@ -71,7 +71,7 @@ class SettlementFxRateResolverTest {
             exchangeRates.register(Currency.USD, Currency.BRL, BigDecimal("5.43210000"), now, RateSource.EXTERNAL_PROVIDER)
         } returns refreshed
 
-        val result = resolver { ExternalFxQuote(BigDecimal("5.4321"), now) }.resolveUsdBrl()
+        val result = resolver { ExternalExchangeRateQuote(BigDecimal("5.4321"), now) }.resolveUsdBrl()
 
         assertEquals(refreshed, result)
     }

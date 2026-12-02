@@ -1,8 +1,8 @@
-package com.srm.creditengine.infrastructure.fx
+package com.srm.creditengine.infrastructure.exchange
 
-import com.srm.creditengine.application.fx.ExternalFxQuote
-import com.srm.creditengine.application.fx.ExternalFxRateProvider
-import com.srm.creditengine.application.fx.FxProperties
+import com.srm.creditengine.application.exchange.ExchangeRateProperties
+import com.srm.creditengine.application.exchange.ExternalExchangeRateProvider
+import com.srm.creditengine.application.exchange.ExternalExchangeRateQuote
 import io.github.resilience4j.circuitbreaker.CircuitBreaker
 import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry
 import io.github.resilience4j.retry.Retry
@@ -23,35 +23,35 @@ import java.util.function.Supplier
  */
 @Component
 @ConditionalOnProperty(prefix = "fx.external", name = ["enabled"], havingValue = "true")
-class MockExternalFxClient(
-    private val properties: FxProperties,
+class MockExternalExchangeRateClient(
+    private val properties: ExchangeRateProperties,
     private val clock: Clock,
 ) {
-    fun fetchUsdBrl(): ExternalFxQuote {
+    fun fetchUsdBrl(): ExternalExchangeRateQuote {
         val mock = properties.external.mock
         Thread.sleep(mock.latency.toMillis())
         if (ThreadLocalRandom.current().nextDouble() < mock.failureRate) {
             throw IllegalStateException("Provedor de câmbio indisponível (falha simulada)")
         }
-        return ExternalFxQuote(rate = mock.rate, quotedAt = clock.instant())
+        return ExternalExchangeRateQuote(rate = mock.rate, quotedAt = clock.instant())
     }
 }
 
 /** Envolve o cliente externo com timeout (TimeLimiter), circuit breaker e retry (de fora para dentro: retry > CB > timeout). */
 @Component
 @ConditionalOnProperty(prefix = "fx.external", name = ["enabled"], havingValue = "true")
-class ResilientExternalFxRateProvider(
-    private val client: MockExternalFxClient,
+class ResilientExternalExchangeRateProvider(
+    private val client: MockExternalExchangeRateClient,
     circuitBreakers: CircuitBreakerRegistry,
     retries: RetryRegistry,
     timeLimiters: TimeLimiterRegistry,
-) : ExternalFxRateProvider {
+) : ExternalExchangeRateProvider {
     private val circuitBreaker = circuitBreakers.circuitBreaker(INSTANCE)
     private val retry = retries.retry(INSTANCE)
     private val timeLimiter = timeLimiters.timeLimiter(INSTANCE)
     private val executor = Executors.newVirtualThreadPerTaskExecutor()
 
-    override fun fetchUsdBrl(): ExternalFxQuote {
+    override fun fetchUsdBrl(): ExternalExchangeRateQuote {
         val withTimeout =
             Supplier {
                 timeLimiter.executeFutureSupplier { CompletableFuture.supplyAsync({ client.fetchUsdBrl() }, executor) }

@@ -1,8 +1,8 @@
 package com.srm.creditengine.application.pricing
 
-import com.srm.creditengine.application.fx.ExchangeRateView
-import com.srm.creditengine.domain.fx.Currency
-import com.srm.creditengine.domain.fx.CurrencyConverter
+import com.srm.creditengine.application.exchange.ExchangeRateView
+import com.srm.creditengine.domain.exchange.Currency
+import com.srm.creditengine.domain.exchange.CurrencyConverter
 import com.srm.creditengine.domain.pricing.PricingEngine
 import com.srm.creditengine.domain.pricing.PricingQuote
 import com.srm.creditengine.domain.pricing.TermCalculator

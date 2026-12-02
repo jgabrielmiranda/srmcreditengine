@@ -1,7 +1,7 @@
 package com.srm.creditengine.api.pricing.dto
 
 import com.srm.creditengine.application.pricing.SimulationResult
-import com.srm.creditengine.domain.fx.Currency
+import com.srm.creditengine.domain.exchange.Currency
 import com.srm.creditengine.domain.receivable.ReceivableType
 import java.math.BigDecimal
 import java.time.Instant

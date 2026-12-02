@@ -1,7 +1,7 @@
 package com.srm.creditengine.domain.pricing
 
-import com.srm.creditengine.domain.fx.Currency
-import com.srm.creditengine.domain.fx.CurrencyConverter
+import com.srm.creditengine.domain.exchange.Currency
+import com.srm.creditengine.domain.exchange.CurrencyConverter
 import com.srm.creditengine.domain.receivable.ReceivableType
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.params.ParameterizedTest

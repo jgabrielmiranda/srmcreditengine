@@ -6,7 +6,7 @@ Este arquivo registra o que foi deliberadamente deixado de fora ou simplificado,
 | Corte | Por quê | O que faria em produção |
 |---|---|---|
 | **Sem autenticação/autorização** | Não agrega à avaliação do motor e da integridade; o custo seria alto para um case. | OAuth2/OIDC (Spring Security resource server), perfis operador/aprovador e o usuário gravado em cada evento de auditoria. |
-| **Provedor de câmbio mockado** (`MockExternalFxClient`) | O enunciado permite; o valor está na política (vigência, idade máxima, fallback, recusa) e na resiliência, não no cliente HTTP. | Cliente HTTP real (PTAX/Bloomberg) atrás da mesma porta `ExternalFxRateProvider`. |
+| **Provedor de câmbio mockado** (`MockExternalExchangeRateClient`) | O enunciado permite; o valor está na política (vigência, idade máxima, fallback, recusa) e na resiliência, não no cliente HTTP. | Cliente HTTP real (PTAX/Bloomberg) atrás da mesma porta `ExternalExchangeRateProvider`. |
 | **Apenas Duplicata e Cheque** | São os tipos do enunciado; criar tipos extras seria volume sem propósito. | Um tipo novo é um valor no enum mais uma classe `PricingStrategy` (o resolver falha no startup se faltar). |
 | **Título sempre em BRL** | É o cenário descrito ("título em BRL, pagamento em USD"). | Títulos em moeda estrangeira exigiriam conversão na entrada e uma política de cotação própria. |
 | **Sem liquidação parcial, estorno ou cancelamento** | Fora do fluxo pedido. Como a liquidação é imutável, um estorno seria um **novo** lançamento (contrapartida), nunca um UPDATE. | Tabela de eventos de estorno ligada à liquidação original. |

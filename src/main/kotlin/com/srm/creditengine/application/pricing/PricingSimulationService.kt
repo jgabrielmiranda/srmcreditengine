@@ -1,9 +1,9 @@
 package com.srm.creditengine.application.pricing
 
-import com.srm.creditengine.application.fx.ExchangeRateService
-import com.srm.creditengine.application.fx.SettlementFxRateResolver
+import com.srm.creditengine.application.exchange.ExchangeRateService
+import com.srm.creditengine.application.exchange.SettlementExchangeRateResolver
 import com.srm.creditengine.application.shared.BusinessCalendar
-import com.srm.creditengine.domain.fx.Currency
+import com.srm.creditengine.domain.exchange.Currency
 import com.srm.creditengine.domain.receivable.ReceivableType
 import com.srm.creditengine.domain.shared.ExchangeRateUnavailableException
 import org.springframework.stereotype.Service
@@ -24,7 +24,7 @@ data class SimulationResult(
 class PricingSimulationService(
     private val pricer: ReceivablePricer,
     private val exchangeRates: ExchangeRateService,
-    private val fxResolver: SettlementFxRateResolver,
+    private val fxResolver: SettlementExchangeRateResolver,
     private val calendar: BusinessCalendar,
 ) {
     fun simulate(

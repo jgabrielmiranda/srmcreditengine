@@ -1,7 +1,7 @@
-package com.srm.creditengine.application.fx
+package com.srm.creditengine.application.exchange
 
 import com.srm.creditengine.application.shared.BusinessCalendar
-import com.srm.creditengine.domain.fx.Currency
+import com.srm.creditengine.domain.exchange.Currency
 import com.srm.creditengine.domain.shared.ExchangeRateUnavailableException
 import com.srm.creditengine.infrastructure.persistence.RateSource
 import io.micrometer.core.instrument.Counter
@@ -14,18 +14,18 @@ import java.math.RoundingMode
 import java.time.Duration
 import java.time.Instant
 
-/** Porta para o provedor externo de cotações (mockado; ver infrastructure.fx). */
-fun interface ExternalFxRateProvider {
-    fun fetchUsdBrl(): ExternalFxQuote
+/** Porta para o provedor externo de cotações (mockado; ver infrastructure.exchange). */
+fun interface ExternalExchangeRateProvider {
+    fun fetchUsdBrl(): ExternalExchangeRateQuote
 }
 
-data class ExternalFxQuote(
+data class ExternalExchangeRateQuote(
     val rate: BigDecimal,
     val quotedAt: Instant,
 )
 
 @ConfigurationProperties("fx")
-data class FxProperties(
+data class ExchangeRateProperties(
     /** Idade máxima de uma cotação armazenada para ainda ser usada numa liquidação. */
     val maxStaleRateAge: Duration,
     val external: External,
@@ -52,10 +52,10 @@ data class FxProperties(
  *    dentro da transação da liquidação, nada é gravado: não existe liquidação "pela metade".
  */
 @Component
-class SettlementFxRateResolver(
+class SettlementExchangeRateResolver(
     private val exchangeRates: ExchangeRateService,
-    private val external: ExternalFxRateProvider?,
-    private val properties: FxProperties,
+    private val external: ExternalExchangeRateProvider?,
+    private val properties: ExchangeRateProperties,
     private val calendar: BusinessCalendar,
     meterRegistry: MeterRegistry,
 ) {

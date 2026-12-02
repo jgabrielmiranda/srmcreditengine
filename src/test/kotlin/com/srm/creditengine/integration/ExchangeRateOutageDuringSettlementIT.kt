@@ -14,7 +14,7 @@ import java.util.UUID
  * Cenário: toda cotação armazenada está vencida (idade máxima zero) e o provedor sempre falha.
  */
 @TestPropertySource(properties = ["fx.max-stale-rate-age=PT0S", "fx.external.mock.failure-rate=1.0"])
-class FxOutageDuringSettlementIT : IntegrationTest() {
+class ExchangeRateOutageDuringSettlementIT : IntegrationTest() {
     @Test
     fun `provedor fora do ar - 503 e nada e gravado, e o retry com a mesma chave e possivel`() {
         val created =
