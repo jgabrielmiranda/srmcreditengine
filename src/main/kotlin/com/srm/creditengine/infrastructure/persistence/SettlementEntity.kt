@@ -1,6 +1,6 @@
 package com.srm.creditengine.infrastructure.persistence
 
-import com.srm.creditengine.domain.fx.Currency
+import com.srm.creditengine.domain.exchange.Currency
 import com.srm.creditengine.domain.receivable.ReceivableType
 import jakarta.persistence.Column
 import jakarta.persistence.Entity

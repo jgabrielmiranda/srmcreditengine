@@ -2,12 +2,12 @@ package com.srm.creditengine.application.settlement
 
 import com.srm.creditengine.application.audit.AuditEventType
 import com.srm.creditengine.application.audit.AuditTrail
-import com.srm.creditengine.application.fx.SettlementFxRateResolver
+import com.srm.creditengine.application.exchange.SettlementExchangeRateResolver
 import com.srm.creditengine.application.idempotency.IdempotencyService
 import com.srm.creditengine.application.idempotency.IdempotentResult
 import com.srm.creditengine.application.pricing.ReceivablePricer
 import com.srm.creditengine.application.shared.BusinessCalendar
-import com.srm.creditengine.domain.fx.Currency
+import com.srm.creditengine.domain.exchange.Currency
 import com.srm.creditengine.domain.receivable.ReceivableStatus
 import com.srm.creditengine.domain.receivable.ReceivableType
 import com.srm.creditengine.domain.shared.ReceivableAlreadySettledException
@@ -75,7 +75,7 @@ class SettlementService(
     private val receivables: ReceivableRepository,
     private val settlements: SettlementRepository,
     private val pricer: ReceivablePricer,
-    private val fxResolver: SettlementFxRateResolver,
+    private val fxResolver: SettlementExchangeRateResolver,
     private val idempotency: IdempotencyService,
     private val auditTrail: AuditTrail,
     private val calendar: BusinessCalendar,

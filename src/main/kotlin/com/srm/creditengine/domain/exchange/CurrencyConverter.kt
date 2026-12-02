@@ -1,4 +1,4 @@
-package com.srm.creditengine.domain.fx
+package com.srm.creditengine.domain.exchange
 
 import com.srm.creditengine.domain.money.MoneyPolicy
 import com.srm.creditengine.domain.shared.InvalidPricingInputException

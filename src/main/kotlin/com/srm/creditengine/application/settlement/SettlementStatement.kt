@@ -1,6 +1,6 @@
 package com.srm.creditengine.application.settlement
 
-import com.srm.creditengine.domain.fx.Currency
+import com.srm.creditengine.domain.exchange.Currency
 import com.srm.creditengine.domain.receivable.ReceivableType
 import java.math.BigDecimal
 import java.time.Instant

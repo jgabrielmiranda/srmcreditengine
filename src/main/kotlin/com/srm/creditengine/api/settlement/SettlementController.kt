@@ -9,7 +9,7 @@ import com.srm.creditengine.application.settlement.SettlementService
 import com.srm.creditengine.application.settlement.SettlementStatementQuery
 import com.srm.creditengine.application.settlement.SettlementView
 import com.srm.creditengine.application.settlement.StatementFilter
-import com.srm.creditengine.domain.fx.Currency
+import com.srm.creditengine.domain.exchange.Currency
 import com.srm.creditengine.domain.shared.InvalidPricingInputException
 import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.Parameter

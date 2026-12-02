@@ -1,7 +1,7 @@
-package com.srm.creditengine.application.fx
+package com.srm.creditengine.application.exchange
 
 import com.srm.creditengine.application.shared.BusinessCalendar
-import com.srm.creditengine.domain.fx.Currency
+import com.srm.creditengine.domain.exchange.Currency
 import com.srm.creditengine.domain.shared.InvalidPricingInputException
 import com.srm.creditengine.domain.shared.ResourceNotFoundException
 import com.srm.creditengine.domain.shared.UnsupportedCurrencyPairException

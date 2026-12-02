@@ -1,6 +1,6 @@
 package com.srm.creditengine.api.pricing.dto
 
-import com.srm.creditengine.domain.fx.Currency
+import com.srm.creditengine.domain.exchange.Currency
 import com.srm.creditengine.domain.receivable.ReceivableType
 import jakarta.validation.constraints.DecimalMin
 import jakarta.validation.constraints.Digits

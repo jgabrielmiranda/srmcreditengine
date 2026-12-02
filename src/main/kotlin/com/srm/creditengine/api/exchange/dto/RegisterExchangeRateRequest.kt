@@ -1,6 +1,6 @@
-package com.srm.creditengine.api.fx.dto
+package com.srm.creditengine.api.exchange.dto
 
-import com.srm.creditengine.domain.fx.Currency
+import com.srm.creditengine.domain.exchange.Currency
 import jakarta.validation.constraints.DecimalMin
 import jakarta.validation.constraints.Digits
 import jakarta.validation.constraints.NotNull

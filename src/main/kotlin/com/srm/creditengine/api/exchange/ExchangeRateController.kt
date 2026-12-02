@@ -1,10 +1,10 @@
-package com.srm.creditengine.api.fx
+package com.srm.creditengine.api.exchange
 
-import com.srm.creditengine.api.fx.dto.RegisterExchangeRateRequest
+import com.srm.creditengine.api.exchange.dto.RegisterExchangeRateRequest
 import com.srm.creditengine.api.shared.dto.PageResponse
-import com.srm.creditengine.application.fx.ExchangeRateService
-import com.srm.creditengine.application.fx.ExchangeRateView
-import com.srm.creditengine.domain.fx.Currency
+import com.srm.creditengine.application.exchange.ExchangeRateService
+import com.srm.creditengine.application.exchange.ExchangeRateView
+import com.srm.creditengine.domain.exchange.Currency
 import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.tags.Tag
 import jakarta.validation.Valid
