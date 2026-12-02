@@ -16,8 +16,8 @@ class PricingEngineTest {
 
     @Test
     fun `taxa mensal = taxa base + spread do tipo`() {
-        assertEquals(BigDecimal("0.025"), engine.price(ReceivableType.DUPLICATA_MERCANTIL, BigDecimal("100"), 1).monthlyRate)
-        assertEquals(BigDecimal("0.035"), engine.price(ReceivableType.CHEQUE_PRE_DATADO, BigDecimal("100"), 1).monthlyRate)
+        assertEquals(BigDecimal("0.025000"), engine.price(ReceivableType.DUPLICATA_MERCANTIL, BigDecimal("100"), 1).monthlyRate)
+        assertEquals(BigDecimal("0.035000"), engine.price(ReceivableType.CHEQUE_PRE_DATADO, BigDecimal("100"), 1).monthlyRate)
     }
 
     @Test

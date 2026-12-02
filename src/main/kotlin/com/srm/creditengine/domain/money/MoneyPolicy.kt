@@ -16,7 +16,13 @@ object MoneyPolicy {
     val ROUNDING: RoundingMode = RoundingMode.HALF_EVEN
     val CALCULATION: MathContext = MathContext.DECIMAL128
 
+    /** Escala de publicação/armazenamento de taxas (fração decimal: 0.025000 = 2,5% a.m.). */
+    const val RATE_SCALE: Int = 6
+
     fun round(value: BigDecimal): BigDecimal = value.setScale(SCALE, ROUNDING)
+
+    /** Normaliza uma taxa para a escala canônica. Falha (em vez de arredondar) se a taxa tiver mais casas. */
+    fun rate(value: BigDecimal): BigDecimal = value.setScale(RATE_SCALE, RoundingMode.UNNECESSARY)
 
     /** Verdadeiro se o valor já é um montante monetário válido (no máximo 2 casas). */
     fun hasMonetaryScale(value: BigDecimal): Boolean = value.stripTrailingZeros().scale() <= SCALE

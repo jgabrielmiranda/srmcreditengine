@@ -28,6 +28,8 @@ class PricingEngine(
 ) {
     init {
         require(baseMonthlyRate.signum() >= 0) { "Taxa base não pode ser negativa" }
+        // Falha no startup se a taxa configurada tiver mais casas que a escala de armazenamento.
+        MoneyPolicy.rate(baseMonthlyRate)
     }
 
     fun price(
@@ -51,9 +53,9 @@ class PricingEngine(
             type = type,
             faceValue = face,
             termMonths = termMonths,
-            baseMonthlyRate = baseMonthlyRate,
-            monthlySpread = strategy.monthlySpread,
-            monthlyRate = rate,
+            baseMonthlyRate = MoneyPolicy.rate(baseMonthlyRate),
+            monthlySpread = MoneyPolicy.rate(strategy.monthlySpread),
+            monthlyRate = MoneyPolicy.rate(rate),
             presentValue = presentValue,
             discount = face.subtract(presentValue),
         )
