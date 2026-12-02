@@ -11,7 +11,6 @@ import com.srm.creditengine.domain.shared.ResourceNotFoundException
 import com.srm.creditengine.domain.shared.UnsupportedCurrencyPairException
 import com.srm.creditengine.infrastructure.web.CorrelationIdFilter
 import jakarta.validation.ConstraintViolationException
-import org.hibernate.exception.ConstraintViolationException as HibernateConstraintViolation
 import org.slf4j.LoggerFactory
 import org.springframework.dao.DataIntegrityViolationException
 import org.springframework.dao.OptimisticLockingFailureException
@@ -29,6 +28,7 @@ import org.springframework.web.method.annotation.HandlerMethodValidationExceptio
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler
 import java.net.URI
 import java.time.Instant
+import org.hibernate.exception.ConstraintViolationException as HibernateConstraintViolation
 
 /**
  * Camada única de tradução de erros para HTTP (RFC 7807).
@@ -52,7 +52,11 @@ class GlobalExceptionHandler : ResponseEntityExceptionHandler() {
                 is RequestInProgressException -> HttpStatus.CONFLICT
                 is ExchangeRateUnavailableException -> HttpStatus.SERVICE_UNAVAILABLE
             }
-        if (status.is5xxServerError) log.error("Falha de negócio {}: {}", ex.code, ex.message) else log.info("Rejeitado {}: {}", ex.code, ex.message)
+        if (status.is5xxServerError) {
+            log.error("Falha de negócio {}: {}", ex.code, ex.message)
+        } else {
+            log.info("Rejeitado {}: {}", ex.code, ex.message)
+        }
         return problem(status, ex.code, ex.message ?: status.reasonPhrase)
     }
 
