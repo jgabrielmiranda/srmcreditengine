@@ -1,0 +1,92 @@
+spring:
+  application:
+    name: srm-credit-engine
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/creditengine}
+    username: ${DB_USER:creditengine}
+    password: ${DB_PASSWORD:creditengine}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+  jackson:
+    time-zone: UTC
+    deserialization:
+      fail-on-unknown-properties: true
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+
+logging:
+  structured:
+    format:
+      console: ${LOG_FORMAT:logstash}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+  api-docs:
+    path: /v3/api-docs
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
+
+# Motor de precificação: taxa base mensal (fração decimal: 0.01 = 1,00% a.m.).
+# Os spreads ficam em cada Strategy, pois são a regra do tipo de recebível.
+pricing:
+  base-monthly-rate: 0.0100
+
+fx:
+  # Idade máxima de uma cotação armazenada para ser usada como fallback quando o provedor externo falha.
+  max-stale-rate-age: PT24H
+  external:
+    enabled: ${FX_EXTERNAL_ENABLED:true}
+    mock:
+      rate: 5.43210000
+      latency: PT0.05S
+      failure-rate: ${FX_MOCK_FAILURE_RATE:0.0}
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      fxProvider:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 30s
+        permitted-number-of-calls-in-half-open-state: 2
+  retry:
+    instances:
+      fxProvider:
+        max-attempts: 3
+        wait-duration: 200ms
+        ignore-exceptions:
+          - io.github.resilience4j.circuitbreaker.CallNotPermittedException
+  timelimiter:
+    instances:
+      fxProvider:
+        timeout-duration: 2s
+        cancel-running-future: true
