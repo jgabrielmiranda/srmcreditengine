@@ -1,4 +1,4 @@
-package com.srm.creditengine.api
+package com.srm.creditengine.api.shared.dto
 
 import org.springframework.data.domain.Page
 

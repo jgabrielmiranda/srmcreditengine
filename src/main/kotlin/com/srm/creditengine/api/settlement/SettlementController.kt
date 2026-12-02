@@ -1,14 +1,14 @@
 package com.srm.creditengine.api.settlement
 
-import com.srm.creditengine.api.receivable.IDEMPOTENCY_HEADER
-import com.srm.creditengine.api.receivable.toCreatedResponse
+import com.srm.creditengine.api.settlement.dto.SettleRequest
+import com.srm.creditengine.api.settlement.dto.StatementResponse
+import com.srm.creditengine.api.shared.IDEMPOTENCY_HEADER
+import com.srm.creditengine.api.shared.toCreatedResponse
 import com.srm.creditengine.application.settlement.SettleCommand
 import com.srm.creditengine.application.settlement.SettlementService
 import com.srm.creditengine.application.settlement.SettlementStatementQuery
 import com.srm.creditengine.application.settlement.SettlementView
 import com.srm.creditengine.application.settlement.StatementFilter
-import com.srm.creditengine.application.settlement.StatementLine
-import com.srm.creditengine.application.settlement.StatementTotal
 import com.srm.creditengine.domain.fx.Currency
 import com.srm.creditengine.domain.shared.InvalidPricingInputException
 import io.swagger.v3.oas.annotations.Operation
@@ -17,7 +17,6 @@ import io.swagger.v3.oas.annotations.tags.Tag
 import jakarta.validation.Valid
 import jakarta.validation.constraints.Max
 import jakarta.validation.constraints.Min
-import jakarta.validation.constraints.NotNull
 import jakarta.validation.constraints.Size
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.format.annotation.DateTimeFormat
@@ -33,19 +32,6 @@ import java.net.URI
 import java.time.LocalDate
 import java.time.ZoneId
 import java.util.UUID
-
-data class SettleRequest(
-    @field:NotNull val paymentCurrency: Currency?,
-)
-
-data class StatementResponse(
-    val content: List<StatementLine>,
-    val page: Int,
-    val size: Int,
-    val totalElements: Long,
-    val totalPages: Int,
-    val totals: List<StatementTotal>,
-)
 
 @RestController
 @Tag(name = "Liquidações", description = "Liquidação idempotente e extrato")

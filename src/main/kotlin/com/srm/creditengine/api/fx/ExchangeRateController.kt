@@ -1,17 +1,15 @@
 package com.srm.creditengine.api.fx
 
-import com.srm.creditengine.api.PageResponse
+import com.srm.creditengine.api.fx.dto.RegisterExchangeRateRequest
+import com.srm.creditengine.api.shared.dto.PageResponse
 import com.srm.creditengine.application.fx.ExchangeRateService
 import com.srm.creditengine.application.fx.ExchangeRateView
 import com.srm.creditengine.domain.fx.Currency
 import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.tags.Tag
 import jakarta.validation.Valid
-import jakarta.validation.constraints.DecimalMin
-import jakarta.validation.constraints.Digits
 import jakarta.validation.constraints.Max
 import jakarta.validation.constraints.Min
-import jakarta.validation.constraints.NotNull
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PostMapping
@@ -19,20 +17,7 @@ import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
-import java.math.BigDecimal
 import java.net.URI
-import java.time.Instant
-
-data class RegisterExchangeRateRequest(
-    @field:NotNull val baseCurrency: Currency?,
-    @field:NotNull val quoteCurrency: Currency?,
-    @field:NotNull
-    @field:DecimalMin(value = "0", inclusive = false)
-    @field:Digits(integer = 10, fraction = 8)
-    val rate: BigDecimal?,
-    /** Início da vigência. Ausente = agora. Pode ser futura (vigência agendada). */
-    val effectiveAt: Instant? = null,
-)
 
 @RestController
 @RequestMapping("/api/v1/exchange-rates")
