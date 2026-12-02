@@ -16,7 +16,7 @@ object TermCalculator {
         operationDate: LocalDate,
         dueDate: LocalDate,
     ): Int {
-        if (!dueDate.isAfter(operationDate)) {
+        if (dueDate <= operationDate) {
             throw InvalidPricingInputException("Vencimento ($dueDate) deve ser posterior à data da operação ($operationDate)")
         }
         val fullMonths = ChronoUnit.MONTHS.between(operationDate, dueDate)
