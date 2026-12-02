@@ -25,14 +25,16 @@ enum class RateSource {
 @Immutable
 @Table(name = "exchange_rate")
 class ExchangeRateEntity(
-    @Id val id: UUID,
+    @Id private val id: UUID,
     @Enumerated(EnumType.STRING) @Column(name = "base_currency") val baseCurrency: Currency,
     @Enumerated(EnumType.STRING) @Column(name = "quote_currency") val quoteCurrency: Currency,
     @Column(precision = 18, scale = 8) val rate: BigDecimal,
     @Column(name = "effective_at") val effectiveAt: Instant,
     @Enumerated(EnumType.STRING) val source: RateSource,
     @Column(name = "created_at") val createdAt: Instant,
-)
+) : AssignedIdEntity() {
+    override fun getId(): UUID = id
+}
 
 interface ExchangeRateRepository : JpaRepository<ExchangeRateEntity, UUID> {
     fun findFirstByBaseCurrencyAndQuoteCurrencyAndEffectiveAtLessThanEqualOrderByEffectiveAtDescCreatedAtDesc(

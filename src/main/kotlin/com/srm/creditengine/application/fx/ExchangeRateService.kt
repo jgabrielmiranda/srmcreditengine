@@ -29,7 +29,7 @@ data class ExchangeRateView(
     companion object {
         fun of(
             e: ExchangeRateEntity,
-        ) = ExchangeRateView(e.id, e.baseCurrency, e.quoteCurrency, e.rate, e.effectiveAt, e.source, e.createdAt)
+        ) = ExchangeRateView(e.getId(), e.baseCurrency, e.quoteCurrency, e.rate, e.effectiveAt, e.source, e.createdAt)
     }
 }
 
