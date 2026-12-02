@@ -57,7 +57,8 @@ data class SettlementView(
             SettlementView(
                 s.getId(), s.receivableId, s.receivableType, s.assignorName, s.assignorDocument, s.operationDate, s.dueDate,
                 s.termMonths, s.faceValue, s.baseMonthlyRate, s.monthlySpread, s.monthlyRate, s.presentValueBrl, s.discountBrl,
-                s.paymentCurrency, s.paymentAmount, s.fxRateId, s.fxRate, s.fxRateEffectiveAt, s.idempotencyKey, s.settledAt,
+                s.paymentCurrency, s.paymentAmount, s.exchangeRateId, s.exchangeRate, s.exchangeRateEffectiveAt,
+                s.idempotencyKey, s.settledAt,
             )
     }
 }
@@ -75,7 +76,7 @@ class SettlementService(
     private val receivables: ReceivableRepository,
     private val settlements: SettlementRepository,
     private val pricer: ReceivablePricer,
-    private val fxResolver: SettlementExchangeRateResolver,
+    private val exchangeRateResolver: SettlementExchangeRateResolver,
     private val idempotency: IdempotencyService,
     private val auditTrail: AuditTrail,
     private val calendar: BusinessCalendar,
@@ -128,10 +129,10 @@ class SettlementService(
             receivables.findById(command.receivableId).orElseThrow { ResourceNotFoundException("Recebível", command.receivableId) }
         if (receivable.status == ReceivableStatus.SETTLED) throw ReceivableAlreadySettledException(receivable.getId())
 
-        val fxRate = if (command.paymentCurrency == Currency.USD) fxResolver.resolveUsdBrl() else null
+        val exchangeRate = if (command.paymentCurrency == Currency.USD) exchangeRateResolver.resolveUsdBrl() else null
         val now = calendar.now()
         val priced =
-            pricer.price(receivable.type, receivable.faceValue, calendar.today(), receivable.dueDate, command.paymentCurrency, fxRate)
+            pricer.price(receivable.type, receivable.faceValue, calendar.today(), receivable.dueDate, command.paymentCurrency, exchangeRate)
 
         receivable.markSettled(now)
         // flush imediato: o UPDATE ... WHERE version = ? acontece aqui; concorrente perde antes de gravar a liquidação.
@@ -156,9 +157,9 @@ class SettlementService(
                     discountBrl = priced.quote.discount,
                     paymentCurrency = priced.paymentCurrency,
                     paymentAmount = priced.paymentAmount,
-                    fxRateId = priced.fxRate?.id,
-                    fxRate = priced.fxRate?.rate,
-                    fxRateEffectiveAt = priced.fxRate?.effectiveAt,
+                    exchangeRateId = priced.exchangeRate?.id,
+                    exchangeRate = priced.exchangeRate?.rate,
+                    exchangeRateEffectiveAt = priced.exchangeRate?.effectiveAt,
                     idempotencyKey = idempotencyKey,
                     settledAt = now,
                 ),

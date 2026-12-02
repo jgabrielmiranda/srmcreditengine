@@ -36,9 +36,9 @@ class SettlementEntity(
     @Column(name = "discount_brl", precision = 19, scale = 2) val discountBrl: BigDecimal,
     @Enumerated(EnumType.STRING) @Column(name = "payment_currency") val paymentCurrency: Currency,
     @Column(name = "payment_amount", precision = 19, scale = 2) val paymentAmount: BigDecimal,
-    @Column(name = "fx_rate_id") val fxRateId: UUID?,
-    @Column(name = "fx_rate", precision = 18, scale = 8) val fxRate: BigDecimal?,
-    @Column(name = "fx_rate_effective_at") val fxRateEffectiveAt: Instant?,
+    @Column(name = "fx_rate_id") val exchangeRateId: UUID?,
+    @Column(name = "fx_rate", precision = 18, scale = 8) val exchangeRate: BigDecimal?,
+    @Column(name = "fx_rate_effective_at") val exchangeRateEffectiveAt: Instant?,
     @Column(name = "idempotency_key") val idempotencyKey: String,
     @Column(name = "settled_at") val settledAt: Instant,
 ) : AssignedIdEntity() {

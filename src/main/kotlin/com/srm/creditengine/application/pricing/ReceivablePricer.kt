@@ -21,7 +21,7 @@ data class PricedReceivable(
     /** Valor efetivamente pago ao cedente, na moeda de pagamento. */
     val paymentAmount: BigDecimal,
     /** Cotação usada (null quando o pagamento é em BRL). */
-    val fxRate: ExchangeRateView?,
+    val exchangeRate: ExchangeRateView?,
 )
 
 /**
@@ -39,13 +39,13 @@ class ReceivablePricer(
         operationDate: LocalDate,
         dueDate: LocalDate,
         paymentCurrency: Currency,
-        fxRate: ExchangeRateView?,
+        exchangeRate: ExchangeRateView?,
     ): PricedReceivable {
         val sample = Timer.start(meterRegistry)
         try {
             val term = TermCalculator.monthsBetween(operationDate, dueDate)
             val quote = engine.price(type, faceValue, term)
-            val usedRate = if (paymentCurrency == Currency.BRL) null else fxRate
+            val usedRate = if (paymentCurrency == Currency.BRL) null else exchangeRate
             val paid = CurrencyConverter.fromBrl(quote.presentValue, paymentCurrency, usedRate?.rate)
             return PricedReceivable(quote, operationDate, dueDate, paymentCurrency, paid, usedRate)
         } finally {

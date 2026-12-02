@@ -13,7 +13,7 @@ import java.time.LocalDate
 data class SimulationResult(
     val priced: PricedReceivable,
     /** Verdadeiro quando a cotação usada já passou da idade máxima: a liquidação tentará atualizá-la. */
-    val fxRateStale: Boolean,
+    val exchangeRateStale: Boolean,
 )
 
 /**
@@ -24,7 +24,7 @@ data class SimulationResult(
 class PricingSimulationService(
     private val pricer: ReceivablePricer,
     private val exchangeRates: ExchangeRateService,
-    private val fxResolver: SettlementExchangeRateResolver,
+    private val exchangeRateResolver: SettlementExchangeRateResolver,
     private val calendar: BusinessCalendar,
 ) {
     fun simulate(
@@ -33,14 +33,14 @@ class PricingSimulationService(
         dueDate: LocalDate,
         paymentCurrency: Currency,
     ): SimulationResult {
-        val fxRate =
+        val exchangeRate =
             if (paymentCurrency == Currency.USD) {
                 exchangeRates.findCurrent(Currency.USD, Currency.BRL)
                     ?: throw ExchangeRateUnavailableException("Não há cotação USD/BRL cadastrada")
             } else {
                 null
             }
-        val priced = pricer.price(type, faceValue, calendar.today(), dueDate, paymentCurrency, fxRate)
-        return SimulationResult(priced, fxRateStale = fxRate != null && !fxResolver.isFresh(fxRate))
+        val priced = pricer.price(type, faceValue, calendar.today(), dueDate, paymentCurrency, exchangeRate)
+        return SimulationResult(priced, exchangeRateStale = exchangeRate != null && !exchangeRateResolver.isFresh(exchangeRate))
     }
 }
