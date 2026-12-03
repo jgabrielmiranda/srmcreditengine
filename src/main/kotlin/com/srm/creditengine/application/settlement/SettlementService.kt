@@ -9,7 +9,6 @@ import com.srm.creditengine.application.pricing.ReceivablePricer
 import com.srm.creditengine.application.shared.BusinessCalendar
 import com.srm.creditengine.domain.exchange.Currency
 import com.srm.creditengine.domain.receivable.ReceivableStatus
-import com.srm.creditengine.domain.receivable.ReceivableType
 import com.srm.creditengine.domain.shared.ReceivableAlreadySettledException
 import com.srm.creditengine.domain.shared.ResourceNotFoundException
 import com.srm.creditengine.infrastructure.persistence.ReceivableRepository
@@ -19,49 +18,7 @@ import io.micrometer.core.instrument.MeterRegistry
 import org.slf4j.LoggerFactory
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
-import java.math.BigDecimal
-import java.time.Instant
-import java.time.LocalDate
 import java.util.UUID
-
-data class SettleCommand(
-    val receivableId: UUID,
-    val paymentCurrency: Currency,
-)
-
-data class SettlementView(
-    val id: UUID,
-    val receivableId: UUID,
-    val receivableType: ReceivableType,
-    val assignorName: String,
-    val assignorDocument: String,
-    val operationDate: LocalDate,
-    val dueDate: LocalDate,
-    val termMonths: Int,
-    val faceValue: BigDecimal,
-    val baseMonthlyRate: BigDecimal,
-    val monthlySpread: BigDecimal,
-    val monthlyRate: BigDecimal,
-    val presentValueBrl: BigDecimal,
-    val discountBrl: BigDecimal,
-    val paymentCurrency: Currency,
-    val paymentAmount: BigDecimal,
-    val fxRateId: UUID?,
-    val fxRate: BigDecimal?,
-    val fxRateEffectiveAt: Instant?,
-    val idempotencyKey: String,
-    val settledAt: Instant,
-) {
-    companion object {
-        fun of(s: SettlementEntity) =
-            SettlementView(
-                s.getId(), s.receivableId, s.receivableType, s.assignorName, s.assignorDocument, s.operationDate, s.dueDate,
-                s.termMonths, s.faceValue, s.baseMonthlyRate, s.monthlySpread, s.monthlyRate, s.presentValueBrl, s.discountBrl,
-                s.paymentCurrency, s.paymentAmount, s.exchangeRateId, s.exchangeRate, s.exchangeRateEffectiveAt,
-                s.idempotencyKey, s.settledAt,
-            )
-    }
-}
 
 /**
  * Liquidação (pagamento ao cedente). Tudo numa única transação ACID:
