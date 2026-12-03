@@ -7,7 +7,6 @@ import com.srm.creditengine.infrastructure.persistence.RateSource
 import io.micrometer.core.instrument.Counter
 import io.micrometer.core.instrument.MeterRegistry
 import org.slf4j.LoggerFactory
-import org.springframework.boot.context.properties.ConfigurationProperties
 import org.springframework.stereotype.Component
 import java.math.BigDecimal
 import java.math.RoundingMode
@@ -23,24 +22,6 @@ data class ExternalExchangeRateQuote(
     val rate: BigDecimal,
     val quotedAt: Instant,
 )
-
-@ConfigurationProperties("fx")
-data class ExchangeRateProperties(
-    /** Idade máxima de uma cotação armazenada para ainda ser usada numa liquidação. */
-    val maxStaleRateAge: Duration,
-    val external: External,
-) {
-    data class External(
-        val enabled: Boolean,
-        val mock: Mock,
-    )
-
-    data class Mock(
-        val rate: BigDecimal,
-        val latency: Duration,
-        val failureRate: Double,
-    )
-}
 
 /**
  * Política de cotação na liquidação (SPEC.md, premissa "qual câmbio vale"):

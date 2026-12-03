@@ -10,12 +10,6 @@ import org.springframework.stereotype.Service
 import java.math.BigDecimal
 import java.time.LocalDate
 
-data class SimulationResult(
-    val priced: PricedReceivable,
-    /** Verdadeiro quando a cotação usada já passou da idade máxima: a liquidação tentará atualizá-la. */
-    val exchangeRateStale: Boolean,
-)
-
 /**
  * Simulação em tempo real do painel. Stateless e sem efeitos colaterais: usa apenas a cotação
  * armazenada (nunca chama o provedor externo a cada tecla digitada).
