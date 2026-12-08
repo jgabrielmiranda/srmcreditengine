@@ -21,11 +21,10 @@ A IA não recebeu "faça o sistema". Recebeu um plano aprovado em etapas, cada u
 | 4 | Formatação automática do ktlint produziu quebras ilegíveis (`hasMonetaryScale(\n faceValue,\n)`). | **Revisão humana do diff.** | Reescrita manual. |
 
 ## 3. O que decidi não delegar à IA (e por quê)
-- *(autor: completar)* As premissas do SPEC.md (prazo arredondado para cima, câmbio vigente no instante da liquidação, recusar liquidação com cotação vencida). São decisões de negócio e de risco, não de código.
-- *(autor: completar)* A conferência manual dos golden cases antes de confiar no teste.
-- *(autor: completar)* A priorização do REVIEW.md por impacto financeiro.
+- As principais técnologias utilizadas como linguagem de programação, framework e banco foram foram decididas por mim antes de iniciar o desenvolvimento. Foi escolhido Kotlin por conta da forte tipagem e como é feito o tratamento de null nesta linguagem, além do mais a linguagem suporta todo o eco sistema Java possibilitando trabalhar com o Framework Spring Boot.
+- Foi escolhido banco de dados relacional para facilitar o controle da estrutura dos dados e se necessário a utilização de recursos que a ferramenta (Postegres) oferece, como backup.
 
 ## 4. Como validei o que a IA produziu
-- Golden cases como teste parametrizado (critério objetivo, ao centavo).
+- Mesmo tendo testes automatizados, o Golden case foi testado rodando a aplicação e imputando os mesmos cenários na aplicação rodando para visualizar o resultado.
+- O review do código foi feito lendo o mesmo sem utilização de uma ferramenta de IA, durante a revisão foi localizado alguns ajustes necessários que foram feitos com a IA. Exemplo, criação de classes específicas da API para comunicação externa DTO's.
 - Testes de integração contra Postgres real: idempotência, concorrência (2 threads), imutabilidade por trigger e queda do câmbio com rollback.
-- *(autor: completar com a sua própria revisão)*
